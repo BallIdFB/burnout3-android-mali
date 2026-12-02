@@ -28,3 +28,8 @@ jobs:
 
       - name: Build debug APK
         run: gradle assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Burnout3-APK
+          path: app/build/outputs/apk/debug/*.apk
