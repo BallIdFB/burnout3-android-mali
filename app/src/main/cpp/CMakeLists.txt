@@ -1,3 +1,7 @@
+cmake_minimum_required(VERSION 3.22.1)
+
+project(burnout3)
+
 add_library(
     burnout3
     SHARED
