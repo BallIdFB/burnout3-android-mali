@@ -3,27 +3,32 @@ package com.ballidfb.burnout3;
 
 import android.app.Activity;
 import android.os.Bundle;
-import android.view.Gravity;
-import android.widget.TextView;
+import android.opengl.GLSurfaceView;
 
 public class MainActivity extends Activity {
 
-    static {
-        System.loadLibrary("burnout3");
-    }
-
-    public native String getNativeMessage();
+    private GLSurfaceView gameView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        TextView message = new TextView(this);
-        message.setText(getNativeMessage());
-        message.setTextSize(20);
-        message.setGravity(Gravity.CENTER);
-        message.setPadding(32, 32, 32, 32);
+        gameView = new GLSurfaceView(this);
+        gameView.setEGLContextClientVersion(3);
+        gameView.setRenderer(new GameRenderer());
 
-        setContentView(message);
+        setContentView(gameView);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (gameView != null) gameView.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (gameView != null) gameView.onResume();
     }
 }
