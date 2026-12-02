@@ -1,3 +1,4 @@
+
 package com.ballidfb.burnout3;
 
 import android.app.Activity;
@@ -6,12 +7,19 @@ import android.view.Gravity;
 import android.widget.TextView;
 
 public class MainActivity extends Activity {
+
+    static {
+        System.loadLibrary("burnout3");
+    }
+
+    public native String getNativeMessage();
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         TextView message = new TextView(this);
-        message.setText("BURNOUT 3 ANDROID\n\nKerangka aplikasi berhasil dijalankan.\nMesin game belum dipasang.");
+        message.setText(getNativeMessage());
         message.setTextSize(20);
         message.setGravity(Gravity.CENTER);
         message.setPadding(32, 32, 32, 32);
