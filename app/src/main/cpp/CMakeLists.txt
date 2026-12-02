@@ -1,8 +1,3 @@
-
-cmake_minimum_required(VERSION 3.22.1)
-
-project(Burnout3Native)
-
 add_library(
     burnout3
     SHARED
